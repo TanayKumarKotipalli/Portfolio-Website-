@@ -160,13 +160,15 @@ export default function ResumePage() {
             <span className="hidden text-sm text-zinc-500 sm:block">
               Tanay Kumar — Résumé
             </span>
-            <button
-              onClick={() => window.print()}
-              className="inline-flex h-9 items-center gap-2 rounded-full bg-white px-4 text-xs font-semibold text-black transition hover:-translate-y-0.5 hover:bg-sky-100 focus:outline-none focus:ring-2 focus:ring-sky-200 focus:ring-offset-2 focus:ring-offset-black"
-            >
-              <Download size={13} />
-              Download PDF
-            </button>
+            <a
+  href="/tanay-kumar-resume.pdf"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="inline-flex h-9 items-center gap-2 rounded-full bg-white px-4 text-xs font-semibold text-black transition hover:-translate-y-0.5 hover:bg-sky-100 focus:outline-none focus:ring-2 focus:ring-sky-200 focus:ring-offset-2 focus:ring-offset-black"
+>
+  <Download size={13} />
+  Download PDF
+</a>
           </div>
         </div>
       </header>

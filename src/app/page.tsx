@@ -23,7 +23,6 @@ import {
   Telescope,
   type LucideIcon,
 } from "lucide-react";
-
 const navItems = [
   ["Mission", "mission"],
   ["Projects", "projects"],
@@ -47,35 +46,69 @@ const personal = {
   hackerrank: "https://www.hackerrank.com/profile/24b11cs231",
 };
 
+const spmsScreenshots = [
+  { file: "Student Dashboard.png", label: "Student Dashboard" },
+  { file: "Recommended Jobs.png", label: "Job Recommendations" },
+  { file: "Application status.png", label: "Application Tracking" },
+  { file: "Recruiter Dashboard.png", label: "Recruiter Portal" },
+  { file: "Admin Dashboard.png", label: "Admin Portal" },
+];
+const equaScreenshots = [
+  { file: "equa-dashboard.png", label: "Home — Net Disbursement & AI Insights" },
+  { file: "equa-room-console.png", label: "Room Console — Group Ledger" },
+  { file: "equa-add-bill.png", label: "Add Bill — Expense Entry" },
+  { file: "equa-settlement-desk.png", label: "Personal Settlement Desk" },
+  { file: "equa-transparent-ledger.png", label: "Transparent Ledger — Settlement Detail" },
+];
+
 const projectSections = [
   {
+    title: "SPMS",
+    status: "Fully Functional",
+    eyebrow: "Proof of work",
+    summary:
+      "A fully functional Student Placement Management System that connects students, recruiters, and administrators through one end-to-end placement workflow — built to be demonstrable, not theoretical.",
+    accent: "from-violet-400/16 via-slate-400/8 to-transparent",
+    blocks: [
+      [
+        "Problem",
+        "Placement workflows can become fragmented across student data, recruiter needs, eligibility rules, and applications.",
+      ],
+      [
+        "Solution",
+        "SPMS centralizes the workflow so students, recruiters, and admins can operate from dedicated portals with shared placement logic.",
+      ],
+      [
+        "Key Features",
+        "Student Dashboard, job recommendations, application tracking, resume upload, ATS scoring, interview preparation, recruiter portal with job posting, and admin portal.",
+      ],
+      [
+        "Tech Stack",
+        "React (Vite), MongoDB, Node.js, and Express.js — a full-stack platform designed for real multi-user placement operations.",
+      ],
+      [
+        "Impact",
+        "Reduces coordination friction across the placement lifecycle and gives institutions a cleaner, role-aware way to manage hiring activity.",
+      ],
+      [
+        "Key Learnings",
+        "Turning a complex multi-stakeholder workflow into a working product sharpened my product thinking, role-based system design, and ability to ship something people can actually use.",
+      ],
+    ],
+  },
+  {
     title: "Equa",
-    status: "In Development",
-    eyebrow: "Flagship product",
+    status: "AI-Powered Finance Platform",
+    eyebrow: "Flagship product Concept",
     summary: "AI-powered shared finance platform for group expenses, debt tracking, settlements, and future AI-assisted workflows.",
     accent: "from-sky-400/18 via-slate-400/8 to-transparent",
     blocks: [
       ["Problem", "Shared expenses get messy when groups split bills across people, timelines, and payment habits."],
       ["Solution", "Equa gives groups a calmer way to track expenses, understand balances, and move toward cleaner settlements."],
-      ["Current Features", "Expense management, debt tracking, settlement workflows, and shared financial management foundations."],
-      ["Challenges", "Designing workflows that stay simple while leaving space for AI, UPI, OCR, and smarter settlement logic."],
-      ["Roadmap", "OCR bill scanning, AI insights, UPI integration, natural language expense entry, and budget forecasting."],
+      ["Product Foundation", "Expense management, debt tracking, settlement workflows, and shared financial management foundations."],
+      ["Design Decisions", "Designing workflows that stay simple while leaving space for AI, UPI, OCR, and smarter settlement logic."],
+      ["Product Vision", "OCR bill scanning, AI insights, UPI integration, natural language expense entry, and budget forecasting."],
       ["Key Learnings", "Building Equa is teaching product prioritization, user-friction mapping, and how to turn a common problem into a long-term product vision."],
-    ],
-  },
-  {
-    title: "SPMS",
-    status: "Functional MVP",
-    eyebrow: "Software systems project",
-    summary: "Smart Placement Management System connects students, recruiters, and administrators through one placement workflow.",
-    accent: "from-violet-400/16 via-slate-400/8 to-transparent",
-    blocks: [
-      ["Problem", "Placement workflows can become fragmented across student data, recruiter needs, eligibility rules, and applications."],
-      ["Solution", "SPMS centralizes the workflow so students, recruiters, and admins can operate from clearer role-based portals."],
-      ["Modules", "Student Portal, Recruiter Portal, Admin Portal, application tracking, job listings, eligibility, and profile management."],
-      ["Challenges", "Role-based architecture, permission design, application state, and turning a university requirement into a broader platform."],
-      ["Impact", "The system reduces coordination friction and gives institutions a cleaner way to manage placement activity."],
-      ["Key Learnings", "SPMS strengthened my understanding of multi-user systems, workflow design, and practical software architecture."],
     ],
   },
 ];
@@ -125,10 +158,10 @@ const evolution = [
     story: "Started understanding users, workflows, product design, and system thinking through a larger software platform.",
   },
   {
-    phase: "Current Mission",
+    phase: "AI-Assisted Building",
     year: "2026",
     context: "Equa",
-    signal: "In Development",
+    signal: "Product Thinking",
     story: "Moved from software projects toward product development, exploring how AI and software can solve practical problems.",
   },
   {
@@ -141,11 +174,26 @@ const evolution = [
 ];
 
 const certifications = [
-  "ReactJS",
-  "NodeJS",
-  "Database Foundations",
-  "Problem Solving (Intermediate)",
-  "Smart India Hackathon Participation",
+  {
+    name: "ReactJS",
+    url: "/Certificates/ReactJS infosys.pdf",
+  },
+  {
+    name: "NodeJS",
+    url: "/Certificates/node.js springboard certificate.pdf",
+  },
+  {
+    name: "Database Foundations",
+    url: "/Certificates/Oracle Academy DBMS.pdf",
+  },
+  {
+    name: "Problem Solving (Intermediate)",
+    url: "/Certificates/Problem Solving(Intermediate) hackerrank.pdf",
+  },
+  {
+    name: "Smart India Hackathon Participation",
+    url: "/Certificates/smart_india_hackathon participation certificate.pdf",
+  },
 ];
 
 const vision = [
@@ -220,6 +268,75 @@ function StatusBadge({ label }: { label: string }) {
   );
 }
 
+function ScreenshotFrame({ src, alt, label }: { src: string; alt: string; label: string }) {
+  return (
+    <figure className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#101010]">
+      <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
+        <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+        <span className="h-2.5 w-2.5 rounded-full bg-white/12" />
+        <span className="h-2.5 w-2.5 rounded-full bg-white/10" />
+        <figcaption className="ml-2 truncate text-xs text-zinc-500">{label}</figcaption>
+      </div>
+      <div className="relative aspect-[16/10] w-full">
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          className="object-cover object-top"
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 40vw"
+        />
+      </div>
+    </figure>
+  );
+}
+
+function SpmsScreenshotGallery() {
+  const [featured, ...gallery] = spmsScreenshots;
+
+  return (
+    <div className="space-y-3" aria-label="SPMS product screenshots">
+      <ScreenshotFrame
+        src={`/SPMS/${encodeURIComponent(featured.file)}`}
+        alt={`SPMS ${featured.label}`}
+        label={featured.label}
+      />
+      <div className="grid grid-cols-2 gap-3">
+        {gallery.map((shot) => (
+          <ScreenshotFrame
+            key={shot.file}
+            src={`/SPMS/${encodeURIComponent(shot.file)}`}
+            alt={`SPMS ${shot.label}`}
+            label={shot.label}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+function EquaScreenshotGallery() {
+  const [featured, ...gallery] = equaScreenshots;
+
+  return (
+    <div className="space-y-3" aria-label="Equa product screenshots">
+      <ScreenshotFrame
+        src={`/Equa/${featured.file}`}
+        alt={`Equa ${featured.label}`}
+        label={featured.label}
+      />
+
+      <div className="grid grid-cols-2 gap-3">
+        {gallery.map((shot) => (
+          <ScreenshotFrame
+            key={shot.file}
+            src={`/Equa/${shot.file}`}
+            alt={`Equa ${shot.label}`}
+            label={shot.label}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
 function PlaceholderVisual({ label, large = false }: { label: string; large?: boolean }) {
   return (
     <div className={`relative overflow-hidden rounded-2xl border border-white/10 bg-[#101010] ${large ? "min-h-72" : "min-h-56"}`}>
@@ -329,18 +446,17 @@ export default function Home() {
         >
           <div>
             <div className="mb-5 flex flex-wrap gap-2">
-              {["Product Builder", "CS Student", "AI-Assisted Problem Solver"].map((tag) => (
+              {["Product Builder", "CS Student", "Product Builder Leveraging AI"].map((tag) => (
                 <span key={tag} className="inline-flex items-center rounded-full border border-sky-200/12 bg-sky-200/[0.04] px-4 py-2 text-sm text-sky-100/80">
                   {tag}
                 </span>
               ))}
             </div>
             <h1 className="max-w-4xl text-5xl font-semibold leading-[0.95] tracking-tight text-white sm:text-6xl lg:text-7xl">
-              Building practical software for real-world problems.
+              Turning real problems into products people actually use.
             </h1>
             <p className="mt-7 max-w-2xl text-lg leading-8 text-zinc-300 sm:text-xl">
-              I&apos;m {personal.shortName}, a Computer Science student focused on product development, software engineering, and AI-assisted tools that simplify everyday workflows.
-            </p>
+              I&apos;m {personal.shortName}, a Computer Science student who builds products, Shipping real software, Leveraging AI as multiplier, and solving problems that affect how people coordinate, decide, and manage everyday life.</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <LinkButton href="#projects">View Projects <ArrowUpRight size={16} /></LinkButton>
               <LinkButton href="/resume" variant="secondary">View Resume <ExternalLink size={16} /></LinkButton>
@@ -371,17 +487,17 @@ export default function Home() {
               </div>
               <div className="mt-4 px-1">
                 <p className="text-xl font-semibold text-white">{personal.shortName}</p>
-                <p className="mt-1 text-sm leading-6 text-zinc-400">AI-focused product builder and software developer.</p>
+                <p className="mt-1 text-sm leading-6 text-zinc-400">Product builder leveraging AI to ship useful software.</p>
               </div>
             </div>
           </motion.div>
         </motion.div>
       </section>
 
-      <Section id="mission" eyebrow="Current Focus" title="Building Equa" className="relative z-10 pt-8">
+      <Section id="mission" eyebrow="Flagship Product" title="Equa - Group Finance, Simplified" className="relative z-10 pt-8">
         <div className="grid gap-8 rounded-[1.75rem] border border-white/10 bg-[#111111] p-6 shadow-2xl shadow-black/30 sm:p-8 lg:grid-cols-[1.05fr_0.95fr] lg:p-10">
           <div>
-            <StatusBadge label="In Development" />
+            <StatusBadge label="AI-Powered Finance Platform" />
             <p className="mt-7 max-w-2xl text-2xl font-medium leading-tight text-white sm:text-3xl">
               Equa is an AI-powered shared finance platform designed to simplify group expense management, debt tracking, and settlements.
             </p>
@@ -396,7 +512,7 @@ export default function Home() {
               ))}
             </div>
           </div>
-          <PlaceholderVisual label="Equa roadmap visual placeholder" large />
+          <EquaScreenshotGallery />
         </div>
       </Section>
 
@@ -422,7 +538,13 @@ export default function Home() {
                     </div>
                     <p className="mt-5 text-lg leading-8 text-zinc-300">{project.summary}</p>
                     <div className="mt-8">
-                      <PlaceholderVisual label={`${project.title} screenshot placeholder`} />
+                      {project.title === "SPMS" ? (
+                        <SpmsScreenshotGallery />
+                      ) : project.title === "Equa" ? (
+                        <EquaScreenshotGallery />
+                      ) : (
+                        <PlaceholderVisual label={`${project.title} screenshot placeholder`} />
+                      )}
                     </div>
                   </div>
                   <div className="grid gap-4 md:grid-cols-2">
@@ -597,21 +719,27 @@ export default function Home() {
   </div>
 </Section>
       <Section eyebrow="Certifications" title="Supporting credentials">
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          {certifications.map((cert) => (
-            <div key={cert} className="rounded-2xl border border-white/10 bg-white/[0.035] p-5 text-sm font-medium text-zinc-300">
-              {cert}
-            </div>
-          ))}
-        </div>
-      </Section>
+  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+    {certifications.map((cert) => (
+      <a
+        key={cert.name}
+        href={cert.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="rounded-2xl border border-white/10 bg-white/[0.035] p-5 text-sm font-medium text-zinc-300 transition hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.06]"
+      >
+        {cert.name}
+      </a>
+    ))}
+  </div>
+</Section>
 
       <Section eyebrow="GitHub" title="Selected technical proof">
         <div className="rounded-[1.5rem] border border-white/10 bg-[#111111] p-6 sm:p-8">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <p className="max-w-2xl leading-7 text-zinc-400">
-                GitHub is included as supporting proof of work, not the main story. The focus remains on product thinking and useful software.
+                GitHub serves as supporting proof of work. The repositories for SPMS and Equa reflect both technical execution and product thinking — the architecture decisions, commit history, and code structure show how I approach building, not just what I built.
               </p>
               <a href={personal.github} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-sky-100 hover:text-white">
                 Visit GitHub profile <ArrowUpRight size={15} />
@@ -647,7 +775,8 @@ export default function Home() {
               ["GitHub", "View selected work", personal.github, GitBranch],
               ["Phone", personal.phone, `tel:${personal.phone}`, Phone],
               ["Location", personal.location, "#contact", MapPin],
-              ["Coding profiles", "LeetCode and HackerRank", personal.leetcode, Code2],
+              ["LeetCode", "View coding profile", personal.leetcode, Code2],
+              ["HackerRank", "View coding profile", personal.hackerrank, Code2]
             ] as Array<[string, string, string, LucideIcon]>).map(([label, value, href, Icon]) => (
               <a key={label} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="rounded-2xl border border-white/10 bg-white/[0.035] p-5 transition hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.06]">
                 <Icon className="text-sky-200/80" size={21} />
@@ -661,8 +790,8 @@ export default function Home() {
 
       <footer className="border-t border-white/8 px-5 py-8 text-sm text-zinc-500 sm:px-8 lg:px-12">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p>{personal.shortName} - product-oriented software builder.</p>
-          <p>Built for real-world problems, practical products, and meaningful work.</p>
+          <p>{personal.shortName} - product Builder Leveraging AI.</p>
+          <p>Shipping real products. Solving real problems. Building for people.</p>
         </div>
       </footer>
     </main>
